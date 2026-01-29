@@ -148,21 +148,22 @@ export const PDFDownloadModal: React.FC<PDFDownloadModalProps> = ({
       // Extract state, category and filename from pdfPath
       // Format for Delhi/Telangana: "state/category/filename.pdf"
       // Format for Jammu and Kashmir: "RTI_Jammu_and_Kashmir_FULL_CERTIFIED_FINAL/subfolder/filename.pdf"
-      // Format for Chandigarh: "/assets/PDF/RTI_Chandigarh_ALL_Departments/filename.pdf"
-      const isChandigarh = pdfPath.includes('RTI_Chandigarh_ALL_Departments');
-      
-      let state = 'chandigarh';
+      // Format for Chandigarh: "/assets/PDF/RTI templates for chandigarh/filename.pdf"
+      const pathParts = pdfPath.split('/').filter(Boolean);
+      const isChandigarh = pathParts.includes('RTI templates for chandigarh') || pdfPath.includes('RTI templates for chandigarh');
+      const isJammuAndKashmir = pathParts[0] === 'RTI_Jammu_and_Kashmir_FULL_CERTIFIED_FINAL';
+
+      let state = isChandigarh ? 'chandigarh' : (isJammuAndKashmir ? 'jammu-and-kashmir' : (pathParts[0] || ''));
       let category = '';
       let filename = '';
-      
+
       if (isChandigarh) {
-        // For Chandigarh, the path is already complete: /assets/PDF/RTI_Chandigarh_ALL_Departments/filename.pdf
-        const pathParts = pdfPath.split('/').filter(Boolean);
+        // For Chandigarh, the path is already complete: /assets/PDF/RTI templates for chandigarh/filename.pdf
         filename = encodeURIComponent(pathParts[pathParts.length - 1]);
+      } else if (isJammuAndKashmir) {
+        category = encodeURIComponent(pathParts[1] || '');
+        filename = encodeURIComponent(pathParts[2] || '');
       } else {
-        const pathParts = pdfPath.split('/').filter(Boolean);
-        const isJammuAndKashmir = pathParts[0] === 'RTI_Jammu_and_Kashmir_FULL_CERTIFIED_FINAL';
-        state = isJammuAndKashmir ? 'jammu-and-kashmir' : pathParts[0];
         category = encodeURIComponent(pathParts[1] || '');
         filename = encodeURIComponent(pathParts[2] || pathParts[1] || '');
       }

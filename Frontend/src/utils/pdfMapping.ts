@@ -15,10 +15,10 @@ const createPDFPath = (state: string, category: string, fileName: string): strin
 };
 
 // Helper function for Chandigarh PDFs (all in one folder, no subfolders)
-// Maps department name to actual PDF filename in RTI_Chandigarh_ALL_Departments folder
+// Maps department name to actual PDF filename in the folder chosen by deployer
 const createChandigarhPDFPath = (pdfFileName: string): string => {
-  // Chandigarh PDFs are in public folder at /assets/PDF/RTI_Chandigarh_ALL_Departments/ (flat structure)
-  return `/assets/PDF/RTI_Chandigarh_ALL_Departments/${pdfFileName}`;
+  // Current folder in public: /assets/PDF/RTI templates for chandigarh/
+  return `/assets/PDF/RTI templates for chandigarh/${pdfFileName}`;
 };
 
 // Helper function to detect state from department name
