@@ -4,35 +4,6 @@ import { AnimatedSection } from '../common/AnimatedSection';
 import { hasPDF } from '../../utils/pdfMapping';
 import { PDFDownloadModal } from '../common/PDFDownloadModal';
 
-const chandigarhPDF = 'path/to/chandigarh.pdf'; // Updated PDF path
-
-const testimonials = [
-  {
-    name: 'Aman Verma',
-    designation: 'Civil Engineer',
-    place: 'Chandigarh',
-    rating: 4.3,
-    matter: 'I needed details about building plan approval in Chandigarh. FileMyRTI helped me get a clear response from the department.',
-    image: 'path/to/chandigarh1.jpg', // Use Kashmir image for hero
-  },
-  {
-    name: 'Nidhi Sharma',
-    designation: 'HR Executive',
-    place: 'Chandigarh',
-    rating: 4.1,
-    matter: 'I needed clarification on my PF grievance status. FileMyRTI helped me receive official information.',
-    image: 'path/to/chandigarh2.jpg',
-  },
-  {
-    name: 'Rakesh Mehta',
-    designation: 'Housing Society Secretary',
-    place: 'Chandigarh',
-    rating: 4.2,
-    matter: 'I needed information regarding road maintenance work. FileMyRTI helped me get the department reply smoothly.',
-    image: 'path/to/chandigarh3.jpg',
-  },
-];
-
 export const RajasthanEnhancedDepartments: React.FC = () => {
   const [selectedDepartment, setSelectedDepartment] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
